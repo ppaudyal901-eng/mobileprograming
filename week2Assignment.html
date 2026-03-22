@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Control Statements</title>
+</head>
+<body>
+
+<h2> Control Statements </h2>
+
+<button onclick="checkNumber()">Check Number</button>
+<button onclick="showDay()">Show Day</button>
+<button onclick="printNumbers()">Print Numbers</button>
+
+<p id="output"></p>
+
+<script>
+    // If–Else Control Statement
+    function checkNumber() {
+        var num = 5;
+        var result;
+
+        if (num > 0) {
+            result = "The number is Positive.";
+        } else if (num < 0) {
+            result = "The number is Negative.";
+        } else {
+            result = "The number is Zero.";
+        }
+
+        document.getElementById("output").innerHTML = result;
+    }
+
+    // Switch Control Statement
+    function showDay() {
+        var day = 3;
+        var dayName;
+
+        switch (day) {
+            case 1:
+                dayName = "Sunday";
+                break;
+            case 2:
+                dayName = "Monday";
+                break;
+            case 3:
+                dayName = "Tuesday";
+                break;
+            case 4:
+                dayName = "Wednesday";
+                break;
+            default:
+                dayName = "Invalid day";
+        }
+
+        document.getElementById("output").innerHTML = "Today is " + dayName;
+    }
+
+    // Loop Control Statement
+    function printNumbers() {
+        var text = "";
+
+        for (var i = 1; i <= 5; i++) {
+            text += i + "<br>";
+        }
+
+        document.getElementById("output").innerHTML = text;
+    }
+</script>
+
+</body>
+</html>
