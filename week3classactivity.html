@@ -1,18 +1,26 @@
 <!DOCTYPE html>
 <html>
 <head>
+
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
 <style>
-  body.show-bg {
-    background-color: #f0f8ff; /* light color */
+  /* Paragraph background styles */
+  p.show-bg {
+    background-color: #f0f8ff; /* light */
+    color: black;
+    padding: 10px;
+    border-radius: 5px;
   }
 
-  body.hide-bg {
-    background-color: #6d6603; /* dark color */
+  p.hide-bg {
+    background-color: #6d6603; /* dark */
     color: white;
+    padding: 10px;
+    border-radius: 5px;
   }
 
+  /* Buttons */
   .btn-show {
     background-color: #4CAF50;
     color: white;
@@ -20,7 +28,6 @@
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    font-size: 16px;
   }
 
   .btn-hide {
@@ -30,12 +37,11 @@
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    font-size: 16px;
   }
 
   p {
     font-size: 18px;
-    margin: 10px 0;
+    margin-top: 15px;
   }
 </style>
 
@@ -48,13 +54,13 @@ $(document).ready(function(){
       $(this).text("Hide Paragraphs");
       $(this).removeClass("btn-show").addClass("btn-hide");
 
-      $("body").removeClass("hide-bg").addClass("show-bg");
+      $("p").removeClass("hide-bg").addClass("show-bg");
 
     } else {
       $(this).text("Show Paragraphs");
       $(this).removeClass("btn-hide").addClass("btn-show");
 
-      $("body").removeClass("show-bg").addClass("hide-bg");
+      $("p").removeClass("show-bg").addClass("hide-bg");
     }
   });
 });
@@ -62,12 +68,11 @@ $(document).ready(function(){
 
 </head>
 
-<body class="show-bg">
+<body>
 
 <button id="toggleBtn" class="btn-hide">Hide Paragraphs</button>
 
-<p>If you click the button, I will disappear.</p>
-
+<p class="show-bg">If you click the button, I will disappear.</p>
 
 </body>
 </html>
