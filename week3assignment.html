@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Week 3 Assignment</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+
+    #profile-card {
+      border: 2px solid #ccc;
+      padding: 20px;
+      width: 300px;
+      margin-bottom: 20px;
+    }
+
+    /* ✅ FIXED IMAGE */
+    #profile-photo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    #output {
+      background: #f0f0f0;
+      padding: 10px;
+      margin-top: 10px;
+      min-height: 30px;
+    }
+
+    .text-highlight {
+      color: red;
+      font-weight: bold;
+    }
+
+    .dark-mode { background: #333; color: white; }
+    .rounded { border-radius: 12px; }
+    .shadow { box-shadow: 0 0 10px gray; }
+
+    button { margin: 4px; padding: 6px 12px; cursor: pointer; }
+  </style>
+</head>
+
+<body>
+
+  <h2>jQuery Exercises</h2>
+
+  <!-- Profile Card -->
+  <div id="profile-card">
+    <!-- ✅ IMAGE NOW WORKS -->
+    <img id="profile-photo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-vbE6O27KMekexBLwX6LRSiKb75pN9lPiTQ&s" />
+
+    <div id="student-name">Praptee Paudyal</div>
+    <div id="student-bio">This is a student bio</div>
+
+    <ul id="skills-list">
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+    </ul>
+
+    <input type="text" id="nickname-input" placeholder="Type nickname..." />
+  </div>
+
+  <div id="output">Output will show here...</div>
+
+  <hr />
+
+  <!-- 1. GET & SET -->
+  <h3>1. Get & Set</h3>
+  <button id="btn-show-name">Show Name</button>
+  <button id="btn-change-name">Change Name</button>
+  <button id="btn-show-bio">Show Bio</button>
+  <button id="btn-get-input">Get Input</button>
+  <button id="btn-set-input">Set Input</button>
+
+  <!-- 2. CSS CLASSES -->
+  <h3>2. CSS Classes</h3>
+  <button id="btn-add-highlight">Highlight Text</button>
+  <button id="btn-remove-highlight">Remove Highlight</button>
+  <button id="btn-toggle-dark">Toggle Dark Mode</button>
+  <button id="btn-toggle-rounded">Toggle Rounded</button>
+
+  <!-- 3. CSS METHOD -->
+  <h3>3. CSS Method</h3>
+  <button id="btn-red-bg">Red Background</button>
+  <button id="btn-reset-bg">Reset Background</button>
+
+  <!-- 4. HIDE & SHOW -->
+  <h3>4. Hide & Show</h3>
+  <button id="btn-hide-photo">Hide Photo</button>
+  <button id="btn-show-photo">Show Photo</button>
+  <button id="btn-toggle-bio">Toggle Bio</button>
+
+  <!-- 5. FADE -->
+  <h3>5. Fade</h3>
+  <button id="btn-fade-out">Fade Out Card</button>
+  <button id="btn-fade-in">Fade In Card</button>
+  <button id="btn-fade-50">Fade to 50%</button>
+
+  <!-- 6. SLIDE -->
+  <h3>6. Slide</h3>
+  <button id="btn-slide-up">Slide Up Skills</button>
+  <button id="btn-slide-down">Slide Down Skills</button>
+  <button id="btn-slide-toggle">Slide Toggle Skills</button>
+
+  <!-- 7. ANIMATE -->
+  <h3>7. Animate</h3>
+  <button id="btn-animate">Animate Card</button>
+
+  
+
+  <script>
+    // 1. GET & SET
+    $('#btn-show-name').click(function () {
+      $('#output').text($('#student-name').text());
+    });
+
+    $('#btn-change-name').click(function () {
+      $('#student-name').text('Praptee');
+    });
+
+    $('#btn-show-bio').click(function () {
+      $('#output').text($('#student-bio').html());
+    });
+
+    $('#btn-get-input').click(function () {
+      $('#output').text($('#nickname-input').val());
+    });
+
+    $('#btn-set-input').click(function () {
+      $('#nickname-input').val('jQuery Pro');
+    });
+
+    // 2. CSS CLASSES
+    $('#btn-add-highlight').click(function () {
+      $('#student-name, #student-bio, #skills-list li').addClass('text-highlight');
+    });
+
+    $('#btn-remove-highlight').click(function () {
+      $('#student-name, #student-bio, #skills-list li').removeClass('text-highlight');
+    });
+
+    $('#btn-toggle-dark').click(function () {
+      $('#profile-card').toggleClass('dark-mode');
+    });
+
+    $('#btn-toggle-rounded').click(function () {
+      $('#profile-photo').toggleClass('rounded');
+    });
+
+    // 3. CSS METHOD
+    $('#btn-red-bg').click(function () {
+      $('#profile-card').css('background', '#e74c3c');
+    });
+
+    $('#btn-reset-bg').click(function () {
+      $('#profile-card').css('background', 'white');
+    });
+
+    // 4. HIDE & SHOW
+    $('#btn-hide-photo').click(function () {
+      $('#profile-photo').hide('slow');
+    });
+
+    $('#btn-show-photo').click(function () {
+      $('#profile-photo').show('slow');
+    });
+
+    $('#btn-toggle-bio').click(function () {
+      $('#student-bio').toggle();
+    });
+
+    // 5. FADE
+    $('#btn-fade-out').click(function () {
+      $('#profile-card').fadeOut();
+    });
+
+    $('#btn-fade-in').click(function () {
+      $('#profile-card').fadeIn();
+    });
+
+    $('#btn-fade-50').click(function () {
+      $('#profile-card').fadeTo('slow', 0.5);
+    });
+
+    // 6. SLIDE
+    $('#btn-slide-up').click(function () {
+      $('#skills-list').slideUp();
+    });
+
+    $('#btn-slide-down').click(function () {
+      $('#skills-list').slideDown();
+    });
+
+    $('#btn-slide-toggle').click(function () {
+      $('#skills-list').slideToggle();
+    });
+
+    // 7. ANIMATE
+    $('#btn-animate').click(function () {
+      $('#profile-card')
+        .animate({ 'margin-left': '200px' }, 1000)
+        .animate({ 'margin-left': '0px' }, 1000);
+    });
+
+    // 8. EVENTS
+    $('#profile-photo').mouseenter(function () {
+      $(this).addClass('shadow');
+    });
+
+    $('#profile-photo').mouseleave(function () {
+      $(this).removeClass('shadow');
+    });
+
+    $('#nickname-input').keyup(function (e) {
+      $('#output').text('Key pressed: ' + e.key);
+    });
+  </script>
+
+</body>
+</html>
